@@ -1,0 +1,3233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twopir Consulting | CRM, RevOps, GTM, AI & Integration Architecture</title>
+  <meta name="description" content="Twopir Consulting designs, builds, fixes, and scales CRM, RevOps, GTM, automation, AI, integration, and cloud systems for growing companies and enterprise teams.">
+  <meta name="theme-color" content="#f8fbff">
+  <meta property="og:title" content="Twopir Consulting">
+  <meta property="og:description" content="Commercial infrastructure that actually works: CRM, RevOps, GTM, AI, integrations, and cloud systems built for serious operations.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #071321;
+      --ink-2: #10243a;
+      --muted: #607085;
+      --muted-2: #8291a3;
+      --line: #d9e3ee;
+      --line-strong: #bfd0e2;
+      --panel: #ffffff;
+      --panel-soft: #f8fbff;
+      --wash: #eef6fb;
+      --blue: #145ea8;
+      --blue-2: #0d4f92;
+      --teal: #178d98;
+      --teal-soft: #dff5f4;
+      --mint: #e9f8f4;
+      --lavender: #eef2ff;
+      --shadow: 0 20px 70px rgba(16, 36, 58, .12);
+      --shadow-soft: 0 14px 42px rgba(16, 36, 58, .08);
+      --radius: 8px;
+      --radius-lg: 20px;
+      --max: 1180px;
+      --nav-h: 78px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 6% 2%, rgba(23, 141, 152, .12), transparent 30rem),
+        linear-gradient(180deg, #fbfdff 0%, #ffffff 24rem, #f8fbff 100%);
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    ::selection {
+      background: rgba(23, 141, 152, .18);
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 98px 0;
+      position: relative;
+    }
+
+    .section.compact {
+      padding: 70px 0;
+    }
+
+    .section-band {
+      background: linear-gradient(180deg, rgba(248, 251, 255, .92), rgba(239, 247, 252, .9));
+      border-block: 1px solid rgba(191, 208, 226, .5);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue-2);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: 0;
+      color: var(--ink);
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 92px);
+      max-width: 820px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.5vw, 62px);
+      max-width: 860px;
+    }
+
+    h3 {
+      font-size: clamp(23px, 2vw, 32px);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .lead {
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.65;
+      color: #34475d;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+      gap: 42px;
+      align-items: end;
+      margin-bottom: 46px;
+    }
+
+    .section-head > *,
+    .hero-grid > *,
+    .tab-pane > *,
+    .discovery-panel > *,
+    .method-wrap > *,
+    .footer-top > * {
+      min-width: 0;
+    }
+
+    .section-head.center {
+      display: block;
+      text-align: center;
+      max-width: 850px;
+      margin-inline: auto;
+    }
+
+    .section-head.center .eyebrow {
+      justify-content: center;
+    }
+
+    .section-head.center .eyebrow::before {
+      display: none;
+    }
+
+    .section-head.center p {
+      margin: 18px auto 0;
+      max-width: 720px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .btn {
+      --btn-bg: var(--ink);
+      --btn-color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--btn-bg);
+      color: var(--btn-color);
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.15;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2.2;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(16, 36, 58, .16);
+    }
+
+    .btn.primary {
+      --btn-bg: linear-gradient(135deg, var(--blue), #0c6f9f 48%, var(--teal));
+      box-shadow: 0 14px 34px rgba(20, 94, 168, .22);
+    }
+
+    .btn.secondary {
+      --btn-bg: #fff;
+      --btn-color: var(--ink);
+      border-color: rgba(16, 36, 58, .13);
+      box-shadow: 0 10px 30px rgba(16, 36, 58, .07);
+    }
+
+    .btn.text {
+      min-height: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .btn.text:hover {
+      transform: none;
+      box-shadow: none;
+      color: var(--teal);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(18px);
+      border-color: rgba(191, 208, 226, .64);
+      box-shadow: 0 12px 32px rgba(16, 36, 58, .08);
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0;
+      min-width: max-content;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--ink), var(--blue) 55%, var(--teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      box-shadow: 0 12px 24px rgba(16, 36, 58, .15);
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 1.5vw, 22px);
+      color: #3d4f64;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 10px 0;
+      transition: color .2s var(--ease);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 5px;
+      height: 2px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .24s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: max-content;
+    }
+
+    .nav-actions-mobile {
+      display: none;
+    }
+
+    .nav-actions .btn {
+      min-height: 40px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 36, 58, .13);
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .menu-toggle svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .hero {
+      padding: calc(var(--nav-h) + 70px) 0 70px;
+      display: grid;
+      align-items: start;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(330px, .95fr);
+      gap: clamp(36px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border: 1px solid rgba(23, 141, 152, .2);
+      background: rgba(255, 255, 255, .74);
+      box-shadow: 0 8px 24px rgba(16, 36, 58, .06);
+      border-radius: 999px;
+      color: var(--blue-2);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      max-width: 100%;
+    }
+
+    .hero-kicker span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 0 5px rgba(23, 141, 152, .13);
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--blue);
+    }
+
+    .hero h1 {
+      text-wrap: balance;
+    }
+
+    .hero .lead {
+      max-width: 720px;
+      margin: 28px 0 30px;
+    }
+
+    .hero-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 100%;
+    }
+
+    .hero-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-note span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .system-visual {
+      position: relative;
+      min-height: 600px;
+      isolation: isolate;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .system-visual::before {
+      content: "";
+      position: absolute;
+      inset: 6% -8% 4% 5%;
+      border-radius: 40px;
+      background:
+        radial-gradient(circle at 70% 16%, rgba(23, 141, 152, .17), transparent 15rem),
+        radial-gradient(circle at 25% 78%, rgba(20, 94, 168, .15), transparent 15rem),
+        linear-gradient(135deg, rgba(255, 255, 255, .92), rgba(239, 247, 252, .84));
+      border: 1px solid rgba(191, 208, 226, .72);
+      box-shadow: var(--shadow);
+      z-index: -2;
+      transform: rotate(-2deg);
+    }
+
+    .system-visual::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      background-image:
+        linear-gradient(rgba(96, 112, 133, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 112, 133, .08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle, black 0 48%, transparent 76%);
+      z-index: -1;
+    }
+
+    .node {
+      position: absolute;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(191, 208, 226, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 45px rgba(16, 36, 58, .12);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+
+    .node:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 58px rgba(16, 36, 58, .16);
+    }
+
+    .node-core {
+      inset: 34% 24% auto auto;
+      width: 250px;
+      min-height: 160px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--ink), var(--blue));
+      border-color: rgba(255, 255, 255, .18);
+      box-shadow: 0 26px 64px rgba(20, 94, 168, .26);
+    }
+
+    .node-core h3 {
+      color: #fff;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .node-core p {
+      color: rgba(255, 255, 255, .75);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .node-mini {
+      width: 178px;
+      min-height: 116px;
+    }
+
+    .node-mini h4 {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    .node-mini p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .node-a {
+      top: 11%;
+      left: 6%;
+    }
+
+    .node-b {
+      top: 8%;
+      right: 5%;
+    }
+
+    .node-c {
+      bottom: 13%;
+      left: 1%;
+    }
+
+    .node-d {
+      bottom: 8%;
+      right: 8%;
+    }
+
+    .node-pill {
+      position: absolute;
+      top: 54%;
+      left: 10%;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(23, 141, 152, .2);
+      background: rgba(255, 255, 255, .8);
+      box-shadow: 0 12px 32px rgba(16, 36, 58, .09);
+      color: var(--blue-2);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .node-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .connector {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .72;
+    }
+
+    .connector path {
+      fill: none;
+      stroke: url(#lineGradient);
+      stroke-width: 1.5;
+      stroke-dasharray: 7 8;
+      animation: dash 16s linear infinite;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -180;
+      }
+    }
+
+    .trust-strip {
+      margin-top: -38px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(191, 208, 226, .72);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .trust-item {
+      padding: 30px;
+      min-height: 190px;
+      border-right: 1px solid rgba(191, 208, 226, .62);
+    }
+
+    .trust-item:last-child {
+      border-right: 0;
+    }
+
+    .trust-number {
+      display: block;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-size: clamp(38px, 4vw, 58px);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .trust-item p {
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .logo-band {
+      padding: 70px 0 48px;
+    }
+
+    .logo-label {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .wordmark-track {
+      display: flex;
+      gap: 14px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .wordmark-row {
+      display: flex;
+      gap: 14px;
+      min-width: 100%;
+      animation: marquee 34s linear infinite;
+    }
+
+    .wordmark {
+      min-width: max-content;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 208, 226, .65);
+      background: rgba(255, 255, 255, .68);
+      color: #56677a;
+      font-weight: 900;
+      letter-spacing: 0;
+      filter: grayscale(1);
+      opacity: .88;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-100% - 14px));
+      }
+    }
+
+    .impact-shell {
+      position: relative;
+      overflow: visible;
+    }
+
+    .carousel {
+      position: relative;
+    }
+
+    .impact-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 390px;
+      perspective: 1100px;
+    }
+
+    .proof-slide {
+      grid-area: 1 / 1;
+      display: grid;
+      grid-template-columns: minmax(0, .55fr) minmax(0, .45fr);
+      gap: 34px;
+      align-items: center;
+      padding: clamp(26px, 4vw, 48px);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(23, 141, 152, .13), transparent 18rem),
+        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(239, 247, 252, .9));
+      border: 1px solid rgba(191, 208, 226, .78);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateX(36px) scale(.94) rotateY(-5deg);
+      filter: blur(8px);
+      pointer-events: none;
+      transition: opacity .55s var(--ease), transform .55s var(--ease), filter .55s var(--ease);
+    }
+
+    .proof-slide.is-active {
+      opacity: 1;
+      transform: translateX(0) scale(1) rotateY(0);
+      filter: blur(0);
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    .proof-slide.is-prev,
+    .proof-slide.is-next {
+      opacity: .28;
+      filter: blur(3px);
+      z-index: 1;
+    }
+
+    .proof-slide.is-prev {
+      transform: translateX(-60px) scale(.91) rotateY(7deg);
+    }
+
+    .proof-slide.is-next {
+      transform: translateX(60px) scale(.91) rotateY(-7deg);
+    }
+
+    .metric {
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-size: clamp(72px, 11vw, 150px);
+      line-height: .85;
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: 0;
+      margin-bottom: 22px;
+    }
+
+    .proof-slide h3 {
+      max-width: 520px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .proof-slide p {
+      font-size: 18px;
+      color: #3e5065;
+      max-width: 560px;
+    }
+
+    .proof-meta {
+      display: grid;
+      gap: 14px;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(191, 208, 226, .75);
+    }
+
+    .proof-meta strong {
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-size: 21px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 0;
+      background: #c5d3e1;
+      cursor: pointer;
+      transition: width .25s var(--ease), background .25s var(--ease);
+      padding: 0;
+    }
+
+    .dot.is-active {
+      width: 32px;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+
+    .arrow-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(16, 36, 58, .13);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 36, 58, .08);
+      transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(16, 36, 58, .13);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .position-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(320px, .72fr);
+      gap: 50px;
+      align-items: start;
+    }
+
+    .strike-head {
+      font-size: clamp(38px, 5vw, 72px);
+      margin-bottom: 28px;
+    }
+
+    .strike-head .bad {
+      color: #7c8c9f;
+      text-decoration: line-through;
+      text-decoration-color: rgba(20, 94, 168, .45);
+      text-decoration-thickness: 5px;
+    }
+
+    .strike-head .good {
+      color: var(--blue);
+      display: block;
+    }
+
+    .body-copy {
+      display: grid;
+      gap: 18px;
+      max-width: 760px;
+    }
+
+    .principles {
+      position: sticky;
+      top: calc(var(--nav-h) + 26px);
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(23, 141, 152, .15), transparent 14rem),
+        rgba(255, 255, 255, .82);
+      border: 1px solid rgba(191, 208, 226, .78);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(16px);
+    }
+
+    .principles-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .principle {
+      padding: 15px 0 15px 18px;
+      border-left: 2px solid rgba(23, 141, 152, .48);
+      font-weight: 800;
+      color: #1b2e44;
+      line-height: 1.42;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .pillar {
+      padding: 22px;
+      min-height: 235px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(191, 208, 226, .74);
+      box-shadow: 0 12px 34px rgba(16, 36, 58, .06);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+    }
+
+    .pillar:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(23, 141, 152, .3);
+    }
+
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--teal);
+      margin-bottom: 22px;
+    }
+
+    .pillar h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .pillar p {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .service-panel {
+      border-radius: 26px;
+      border: 1px solid rgba(191, 208, 226, .78);
+      background: rgba(255, 255, 255, .9);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .tab-list {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(191, 208, 226, .78);
+      scrollbar-width: thin;
+      background: linear-gradient(180deg, rgba(248, 251, 255, .96), rgba(255, 255, 255, .96));
+    }
+
+    .tab-button {
+      flex: 1 0 max-content;
+      min-width: 150px;
+      border: 0;
+      border-right: 1px solid rgba(191, 208, 226, .64);
+      background: transparent;
+      padding: 17px 18px;
+      cursor: pointer;
+      color: #526376;
+      font-weight: 900;
+      transition: color .2s var(--ease), background .2s var(--ease);
+    }
+
+    .tab-button:hover,
+    .tab-button[aria-selected="true"] {
+      color: var(--blue);
+      background: #fff;
+    }
+
+    .tab-button[aria-selected="true"] {
+      box-shadow: inset 0 -3px 0 var(--teal);
+    }
+
+    .tab-content {
+      padding: clamp(26px, 4vw, 44px);
+    }
+
+    .tab-pane {
+      display: none;
+      grid-template-columns: minmax(0, .8fr) minmax(300px, .5fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .tab-pane.is-active {
+      display: grid;
+    }
+
+    .tab-pane h3 {
+      font-size: clamp(28px, 3vw, 42px);
+      margin-bottom: 18px;
+    }
+
+    .tab-pane .body-copy {
+      gap: 14px;
+    }
+
+    .coverage-box {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #f8fbff, #eef6fb);
+      border: 1px solid rgba(191, 208, 226, .78);
+    }
+
+    .coverage-box h4 {
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue-2);
+      margin-bottom: 16px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid rgba(191, 208, 226, .82);
+      background: rgba(255, 255, 255, .78);
+      color: #43566d;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .engagement {
+      margin-top: 58px;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .tier {
+      display: grid;
+      gap: 16px;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(191, 208, 226, .76);
+      box-shadow: 0 12px 34px rgba(16, 36, 58, .06);
+      min-height: 320px;
+    }
+
+    .tier strong {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .tier h3 {
+      font-size: 27px;
+    }
+
+    .tier p {
+      font-size: 15px;
+    }
+
+    .ecosystem {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .ecosystem-group {
+      padding: 20px;
+      min-height: 200px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .84);
+      border: 1px solid rgba(191, 208, 226, .72);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+
+    .ecosystem-group:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ecosystem-group h3 {
+      font-size: 17px;
+      margin-bottom: 13px;
+    }
+
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mini-tags span {
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: #f4f8fc;
+      color: #526376;
+      border: 1px solid rgba(191, 208, 226, .64);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .ecosystem-close {
+      margin-top: 30px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(20, 94, 168, .08), rgba(23, 141, 152, .1));
+      border: 1px solid rgba(23, 141, 152, .2);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ecosystem-close p {
+      color: var(--ink-2);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .testimonial-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 430px;
+    }
+
+    .testimonial-slide {
+      grid-area: 1 / 1;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(.98);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(280px, .36fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .testimonial-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .quote-panel {
+      padding: clamp(28px, 4vw, 48px);
+      border-radius: 26px;
+      border: 1px solid rgba(191, 208, 226, .78);
+      background: rgba(255, 255, 255, .9);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -80px -70px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(23, 141, 152, .1);
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 74px;
+      line-height: .7;
+      color: rgba(20, 94, 168, .22);
+      margin-bottom: 16px;
+    }
+
+    blockquote {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.24;
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .review-meta {
+      padding: 26px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #f8fbff, #eef6fb);
+      border: 1px solid rgba(191, 208, 226, .78);
+      display: grid;
+      align-content: space-between;
+      gap: 22px;
+    }
+
+    .review-person {
+      display: grid;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--ink), var(--blue));
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .review-person strong {
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .review-person span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .verified {
+      display: grid;
+      gap: 8px;
+    }
+
+    .stars {
+      color: var(--blue);
+      letter-spacing: .12em;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(191, 208, 226, .78);
+      color: var(--blue-2);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .method-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .58fr) minmax(0, .42fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .method-intro {
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+    }
+
+    .method-intro h2 {
+      margin-bottom: 20px;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 12px;
+    }
+
+    .accordion-item {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(191, 208, 226, .76);
+      background: rgba(255, 255, 255, .9);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(16, 36, 58, .05);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 15px;
+      align-items: center;
+      text-align: left;
+      padding: 19px 20px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--teal);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .accordion-trigger strong {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .accordion-trigger svg {
+      width: 18px;
+      height: 18px;
+      transition: transform .25s var(--ease);
+    }
+
+    .accordion-trigger[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s var(--ease);
+    }
+
+    .accordion-panel.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-panel > div {
+      overflow: hidden;
+    }
+
+    .accordion-content {
+      padding: 0 20px 22px 71px;
+    }
+
+    .accordion-content p {
+      margin-bottom: 15px;
+    }
+
+    .output-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #f4f8fc;
+      color: var(--blue-2);
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(191, 208, 226, .7);
+    }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .audit-option {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(191, 208, 226, .78);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 16px;
+      min-height: 310px;
+    }
+
+    .audit-option h3 {
+      font-size: 26px;
+    }
+
+    .discovery {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(23, 141, 152, .16), transparent 21rem),
+        radial-gradient(circle at 90% 30%, rgba(20, 94, 168, .12), transparent 19rem),
+        linear-gradient(135deg, #ffffff, #eef6fb);
+      border-block: 1px solid rgba(191, 208, 226, .7);
+    }
+
+    .discovery-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(320px, .55fr);
+      gap: 40px;
+      align-items: stretch;
+      padding: clamp(30px, 5vw, 56px);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(191, 208, 226, .78);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .discovery h2 {
+      margin-bottom: 22px;
+    }
+
+    .talk-list {
+      display: grid;
+      gap: 12px;
+      margin: 28px 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .talk-list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 11px;
+      color: #34475d;
+      line-height: 1.55;
+    }
+
+    .talk-list li::before {
+      content: "";
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--mint);
+      border: 1px solid rgba(23, 141, 152, .24);
+      background-image: linear-gradient(135deg, rgba(23, 141, 152, .2), rgba(255, 255, 255, .4));
+    }
+
+    .cred-panel {
+      padding: 26px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(191, 208, 226, .8);
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .cred-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: #25394f;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .check {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background: var(--teal-soft);
+      color: var(--teal);
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .case-story {
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(191, 208, 226, .76);
+      overflow: hidden;
+      display: grid;
+      min-height: 520px;
+      box-shadow: 0 12px 34px rgba(16, 36, 58, .06);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+
+    .case-story:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .case-top {
+      padding: 24px 24px 18px;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(23, 141, 152, .12), transparent 12rem),
+        linear-gradient(180deg, #f8fbff, #fff);
+      border-bottom: 1px solid rgba(191, 208, 226, .62);
+    }
+
+    .case-label {
+      display: inline-flex;
+      margin-bottom: 12px;
+      color: var(--blue-2);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .case-story h3 {
+      font-size: 25px;
+      line-height: 1.18;
+    }
+
+    .case-body {
+      padding: 22px 24px 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .case-body p {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .case-body strong {
+      color: var(--ink);
+    }
+
+    .industries {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 980px;
+      margin: 30px auto 0;
+    }
+
+    .industry-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 208, 226, .78);
+      background: rgba(255, 255, 255, .86);
+      color: #34475d;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(16, 36, 58, .05);
+    }
+
+    .partner-section {
+      background:
+        radial-gradient(circle at 50% 16%, rgba(20, 94, 168, .1), transparent 24rem),
+        radial-gradient(circle at 82% 72%, rgba(23, 141, 152, .09), transparent 22rem),
+        linear-gradient(180deg, #ffffff, #f8fbff 72%, #eef6fb);
+      border-top: 1px solid rgba(191, 208, 226, .52);
+    }
+
+    .partner-orbit {
+      position: relative;
+      min-height: 610px;
+      margin-top: 38px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 50% 58%, rgba(20, 94, 168, .12), transparent 17rem),
+        linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(248, 251, 255, .82));
+      border: 1px solid rgba(191, 208, 226, .68);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .partner-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border-radius: 28px;
+      background-image:
+        linear-gradient(rgba(96, 112, 133, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 112, 133, .07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at 50% 56%, black 0 36%, transparent 72%);
+      z-index: -2;
+    }
+
+    .partner-orbit::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, .94), rgba(255, 255, 255, .38) 56%, transparent 70%);
+      z-index: -1;
+    }
+
+    .partner-orbit-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .86;
+    }
+
+    .partner-orbit-lines path {
+      fill: none;
+      stroke: rgba(20, 94, 168, .22);
+      stroke-width: 1.2;
+    }
+
+    .partner-orbit-lines path:nth-child(2) {
+      stroke: rgba(23, 141, 152, .22);
+    }
+
+    .partner-orbit-lines path:nth-child(3) {
+      stroke: rgba(16, 36, 58, .12);
+    }
+
+    .partner-center-logo,
+    .partner-logo-slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+    }
+
+    .partner-center-logo {
+      left: 50%;
+      top: 55%;
+      width: 250px;
+      min-height: 180px;
+      padding: 26px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(23, 141, 152, .26), transparent 10rem),
+        linear-gradient(135deg, var(--blue), #0d6da5 58%, var(--teal));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .35);
+      box-shadow: 0 34px 80px rgba(20, 94, 168, .28);
+      z-index: 4;
+    }
+
+    .partner-center-logo::before {
+      content: "SF";
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24);
+    }
+
+    .partner-center-logo strong {
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-size: 30px;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    .partner-center-logo span {
+      margin-top: 8px;
+      color: rgba(255, 255, 255, .78);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .partner-logo-slot {
+      width: 162px;
+      min-height: 76px;
+      padding: 12px 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(191, 208, 226, .78);
+      color: #3b4f65;
+      font-weight: 900;
+      line-height: 1.12;
+      box-shadow: 0 16px 36px rgba(16, 36, 58, .09);
+      z-index: 3;
+    }
+
+    .partner-logo-slot:hover {
+      transform: translate(-50%, -56%);
+      border-color: rgba(20, 94, 168, .26);
+      box-shadow: 0 24px 50px rgba(16, 36, 58, .14);
+    }
+
+    .partner-logo-slot.small {
+      width: 142px;
+      min-height: 66px;
+      font-size: 14px;
+      color: #5a6b7e;
+      opacity: .96;
+    }
+
+    .partner-logo-slot.wide {
+      width: 190px;
+    }
+
+    .orbit-1 {
+      left: 50%;
+      top: 15%;
+    }
+
+    .orbit-2 {
+      left: 27%;
+      top: 22%;
+    }
+
+    .orbit-3 {
+      left: 73%;
+      top: 22%;
+    }
+
+    .orbit-4 {
+      left: 15%;
+      top: 46%;
+    }
+
+    .orbit-5 {
+      left: 85%;
+      top: 46%;
+    }
+
+    .orbit-6 {
+      left: 28%;
+      top: 73%;
+    }
+
+    .orbit-7 {
+      left: 72%;
+      top: 73%;
+    }
+
+    .orbit-8 {
+      left: 13%;
+      top: 73%;
+    }
+
+    .orbit-9 {
+      left: 87%;
+      top: 73%;
+    }
+
+    .orbit-10 {
+      left: 39%;
+      top: 34%;
+    }
+
+    .orbit-11 {
+      left: 61%;
+      top: 34%;
+    }
+
+    .footer {
+      padding: 70px 0 28px;
+      background: linear-gradient(180deg, #f7fbff, #edf5fb);
+      border-top: 1px solid rgba(191, 208, 226, .76);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(280px, .65fr) minmax(0, 1.35fr);
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    .footer-tagline {
+      font-family: "Plus Jakarta Sans", Inter, sans-serif;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.1;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 22px 0;
+      max-width: 430px;
+    }
+
+    .office-list {
+      display: grid;
+      gap: 9px;
+      color: #46596f;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .footer-col h3 {
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue-2);
+      margin-bottom: 13px;
+    }
+
+    .footer-col ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      color: #526376;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      transition: color .2s var(--ease);
+    }
+
+    .footer-col a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      display: flex;
+      gap: 18px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid rgba(191, 208, 226, .78);
+      color: #5b6d80;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .nav {
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        left: 20px;
+        right: 20px;
+        top: calc(var(--nav-h) + 10px);
+        display: none;
+        background: rgba(255, 255, 255, .96);
+        border: 1px solid rgba(191, 208, 226, .82);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        border-radius: 22px;
+        gap: 4px;
+      }
+
+      .nav-actions-desktop {
+        display: none;
+      }
+
+      .nav-actions-mobile {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        margin-top: 14px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(191, 208, 226, .72);
+        justify-content: stretch;
+      }
+
+      .nav-actions-mobile .btn {
+        flex: 1;
+      }
+
+      body.nav-open .nav-links {
+        display: flex;
+      }
+
+      .hero-grid,
+      .position-grid,
+      .method-wrap,
+      .discovery-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .system-visual {
+        min-height: 520px;
+      }
+
+      .principles,
+      .method-intro {
+        position: static;
+      }
+
+      .pillars,
+      .ecosystem {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .case-grid,
+      .audit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-top,
+      .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .partner-orbit {
+        min-height: 560px;
+      }
+
+      .partner-logo-slot {
+        width: 145px;
+      }
+
+      .partner-logo-slot.wide {
+        width: 172px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --nav-h: 70px;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .section.compact {
+        padding: 58px 0;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 32px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 9.2vw, 40px);
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: calc(var(--nav-h) + 48px);
+      }
+
+      .hero-grid {
+        gap: 28px;
+        min-width: 0;
+      }
+
+      .system-visual {
+        min-height: 430px;
+        max-width: 100%;
+      }
+
+      .system-visual::before {
+        inset: 6% 0 3%;
+      }
+
+      .node-core {
+        width: 220px;
+        inset: 31% 7% auto auto;
+      }
+
+      .node-mini {
+        width: 150px;
+        padding: 14px;
+      }
+
+      .node-c {
+        bottom: 8%;
+      }
+
+      .node-d {
+        right: 0;
+      }
+
+      .trust-grid,
+      .proof-slide,
+      .tab-pane,
+      .testimonial-slide,
+      .tiers,
+      .audit-grid,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item {
+        border-right: 0;
+        border-bottom: 1px solid rgba(191, 208, 226, .62);
+        min-height: auto;
+      }
+
+      .trust-item:last-child {
+        border-bottom: 0;
+      }
+
+      .impact-stage {
+        min-height: 600px;
+      }
+
+      .proof-slide {
+        align-content: center;
+      }
+
+      .proof-meta {
+        padding: 20px;
+      }
+
+      .tab-content {
+        padding: 22px;
+      }
+
+      .ecosystem-close {
+        align-items: flex-start;
+      }
+
+      .testimonial-stage {
+        min-height: 650px;
+      }
+
+      .footer-top,
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+
+      .partner-orbit {
+        min-height: auto;
+        padding: 22px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .partner-orbit::before,
+      .partner-orbit::after,
+      .partner-orbit-lines {
+        display: none;
+      }
+
+      .partner-center-logo,
+      .partner-logo-slot,
+      .partner-logo-slot:hover {
+        position: static;
+        transform: none;
+        width: 100%;
+      }
+
+      .partner-center-logo {
+        grid-column: 1 / -1;
+        min-height: 170px;
+      }
+
+      .partner-logo-slot,
+      .partner-logo-slot.small,
+      .partner-logo-slot.wide {
+        min-height: 74px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        width: 100%;
+        max-width: 100vw;
+      }
+
+      .container,
+      .hero-grid.container {
+        width: calc(100vw - 28px) !important;
+        max-width: calc(100vw - 28px) !important;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-row,
+      .carousel-controls,
+      .footer-bottom {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .btn,
+      .nav-actions .btn {
+        width: 100%;
+        white-space: normal;
+      }
+
+      .brand-text small {
+        display: none;
+      }
+
+      .hero-kicker {
+        max-width: 100%;
+        line-height: 1.35;
+      }
+
+      .hero-copy {
+        width: 320px;
+        max-width: calc(100% - 24px) !important;
+      }
+
+      .system-visual {
+        min-height: 410px;
+        overflow: hidden;
+        border-radius: 28px;
+        contain: layout paint;
+      }
+
+      .partner-orbit {
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .partner-center-logo {
+        min-height: 158px;
+        padding: 22px;
+      }
+
+      .partner-center-logo strong {
+        font-size: 26px;
+      }
+
+      .partner-logo-slot,
+      .partner-logo-slot.small,
+      .partner-logo-slot.wide {
+        min-height: 68px;
+        padding: 10px;
+        font-size: 12px;
+      }
+
+      .hero-kicker {
+        white-space: normal;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+      }
+
+      .hero h1,
+      .hero .lead,
+      .btn-row {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .hero .lead {
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .btn {
+        min-width: 0;
+      }
+
+      .hero-note {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        font-size: 12px;
+        row-gap: 7px;
+      }
+
+      .hero-note span {
+        min-width: 0;
+      }
+
+      .node-core {
+        width: 176px;
+        min-height: 132px;
+        padding: 16px;
+        left: 46%;
+        right: auto;
+      }
+
+      .node-core h3 {
+        font-size: 20px;
+      }
+
+      .node-mini {
+        width: 124px;
+        min-height: 104px;
+      }
+
+      .node-b {
+        display: none;
+      }
+
+      .node-d {
+        display: none;
+      }
+
+      .node-mini p {
+        display: none;
+      }
+
+      .node-pill {
+        display: none;
+      }
+
+      .pillars,
+      .ecosystem {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-stage {
+        min-height: 650px;
+      }
+
+      .metric {
+        font-size: 76px;
+      }
+
+      blockquote {
+        font-size: 24px;
+      }
+
+      .testimonial-stage {
+        min-height: 700px;
+      }
+
+      .accordion-trigger {
+        grid-template-columns: auto 1fr;
+      }
+
+      .accordion-trigger svg {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .accordion-content {
+        padding-left: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+
+      .wordmark-row {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" data-header>
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="Twopir Consulting home">
+          <span class="brand-mark">T</span>
+          <span class="brand-text">Twopir Consulting <small>RevOps architecture</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#salesforce">Salesforce</a>
+          <a href="#hubspot">HubSpot</a>
+          <a href="#revops">RevOps &amp; GTM</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#industries">Industries</a>
+          <a href="#case-studies">Case Studies</a>
+          <a href="#contact">Contact Us</a>
+          <div class="nav-actions nav-actions-mobile">
+            <a class="btn secondary" href="https://twopirconsulting.com/contact-us/">Book a Call</a>
+            <a class="btn primary" href="https://go.twopirconsulting.com/salesforce-audit">Free Audit</a>
+          </div>
+        </nav>
+        <div class="nav-actions nav-actions-desktop">
+          <a class="btn secondary" href="https://twopirconsulting.com/contact-us/">Book a Call</a>
+          <a class="btn primary" href="https://go.twopirconsulting.com/salesforce-audit">Free Audit</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="hero-kicker"><span></span> Enterprise CRM, RevOps, AI &amp; integrations</div>
+            <h1>Your tech stack is expensive. <span>It should actually work.</span></h1>
+            <p class="lead">Getting it right is not a technology problem. It is an architecture problem. Twopir designs, builds, and takes ownership of the CRM and commercial systems that growing companies and enterprise teams depend on. Not just launch day. Everything after it.</p>
+            <div class="btn-row">
+              <a class="btn primary" href="https://twopirconsulting.com/contact-us/">
+                Book a Discovery Call
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </a>
+              <a class="btn secondary" href="https://go.twopirconsulting.com/salesforce-audit">
+                Get a Free System Audit
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </a>
+            </div>
+            <div class="hero-note" aria-label="Core service areas">
+              <span>Salesforce</span>
+              <span>HubSpot</span>
+              <span>AI automation</span>
+              <span>Cloud integrations</span>
+            </div>
+          </div>
+
+          <div class="system-visual reveal" aria-label="Commercial systems architecture visual">
+            <svg class="connector" viewBox="0 0 520 620" aria-hidden="true">
+              <defs>
+                <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#145ea8"></stop>
+                  <stop offset="100%" stop-color="#178d98"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M130 130 C210 155 225 260 310 300"></path>
+              <path d="M415 125 C360 180 380 235 310 300"></path>
+              <path d="M120 468 C190 410 226 356 310 300"></path>
+              <path d="M426 482 C380 410 365 346 310 300"></path>
+            </svg>
+            <div class="node node-mini node-a">
+              <h4>CRM</h4>
+              <p>Objects, access, process logic, and reporting.</p>
+            </div>
+            <div class="node node-mini node-b">
+              <h4>Automation</h4>
+              <p>Workflows connected to live operational data.</p>
+            </div>
+            <div class="node node-core">
+              <h3>One operating layer</h3>
+              <p>Sales, marketing, service, finance, data, and AI working from the same commercial truth.</p>
+            </div>
+            <div class="node node-mini node-c">
+              <h4>Integrations</h4>
+              <p>APIs that are documented, testable, and built to last.</p>
+            </div>
+            <div class="node node-mini node-d">
+              <h4>GTM Ops</h4>
+              <p>Pipeline, handoffs, governance, and forecasting.</p>
+            </div>
+            <div class="node-pill">Architecture before configuration</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Company credentials">
+        <div class="container">
+          <div class="trust-grid reveal">
+            <div class="trust-item">
+              <span class="trust-number">12</span>
+              <h3>Years in delivery</h3>
+              <p>Twelve years building CRM and commercial systems for companies where failure had real consequences.</p>
+            </div>
+            <div class="trust-item">
+              <span class="trust-number">500+</span>
+              <h3>Clients served</h3>
+              <p>Across SaaS, FinTech, Legal, Real Estate, Healthcare, Manufacturing, and more. Enterprise and mid-market.</p>
+            </div>
+            <div class="trust-item">
+              <span class="trust-number">50+</span>
+              <h3>Certified specialists</h3>
+              <p>Salesforce architects, HubSpot consultants, integration engineers, and AI practitioners in-house and accountable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="logo-band" aria-label="Client logos">
+        <div class="container">
+          <p class="logo-label">Trusted by companies across industries and markets</p>
+        </div>
+        <div class="wordmark-track" aria-hidden="true">
+          <div class="wordmark-row">
+            <span class="wordmark">Sotheby's International Realty</span>
+            <span class="wordmark">Mitratech</span>
+            <span class="wordmark">Kacific</span>
+            <span class="wordmark">CitroTech</span>
+            <span class="wordmark">Zarraffa's Coffee</span>
+            <span class="wordmark">Global Event Forum</span>
+            <span class="wordmark">Propertybase</span>
+            <span class="wordmark">AdvoLogix</span>
+          </div>
+          <div class="wordmark-row">
+            <span class="wordmark">Sotheby's International Realty</span>
+            <span class="wordmark">Mitratech</span>
+            <span class="wordmark">Kacific</span>
+            <span class="wordmark">CitroTech</span>
+            <span class="wordmark">Zarraffa's Coffee</span>
+            <span class="wordmark">Global Event Forum</span>
+            <span class="wordmark">Propertybase</span>
+            <span class="wordmark">AdvoLogix</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-band" id="impact">
+        <div class="container impact-shell">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">Evidence of impact</p>
+              <h2>Real numbers. Real clients. Documented.</h2>
+            </div>
+            <p class="lead">Fast proof from complex work: CRM redesigns, AI pipelines, compliance workflows, and multi-system integrations tied to business outcomes.</p>
+          </div>
+
+          <div class="carousel reveal" data-carousel="impact" aria-label="Evidence of impact carousel">
+            <div class="impact-stage">
+              <article class="proof-slide is-active">
+                <div>
+                  <div class="metric">35%</div>
+                  <h3>Pipeline growth for a FinTech firm</h3>
+                  <p>Salesforce CPQ, Outreach, Apollo.io, and LinkedIn Sales Navigator unified into one connected sales motion.</p>
+                </div>
+                <div class="proof-meta">
+                  <strong>From disconnected selling to one trusted pipeline view.</strong>
+                  <a class="btn text" href="https://twopirconsulting.com/case-study/salesforce-cpq-and-multi-tool-integrations-for-efficient-sales-operations/">Read case study <span aria-hidden="true">-&gt;</span></a>
+                </div>
+              </article>
+              <article class="proof-slide">
+                <div>
+                  <div class="metric">50%</div>
+                  <h3>Operational efficiency improvement for a law firm</h3>
+                  <p>Accounting Seed, iManage, and HubSpot connected with Salesforce to remove expensive handoffs.</p>
+                </div>
+                <div class="proof-meta">
+                  <strong>Finance, documents, CRM, and client communications operating together.</strong>
+                  <a class="btn text" href="https://twopirconsulting.com/case-study/accounting-seed-and-salesforce-integrations/">Read case study <span aria-hidden="true">-&gt;</span></a>
+                </div>
+              </article>
+              <article class="proof-slide">
+                <div>
+                  <div class="metric">40%</div>
+                  <h3>Manual workload reduction for Global Event Forum</h3>
+                  <p>A Salesforce and MeetMax integration eliminated repetitive cross-system data entry.</p>
+                </div>
+                <div class="proof-meta">
+                  <strong>Real-time attendee visibility without reconciliation work.</strong>
+                  <a class="btn text" href="https://twopirconsulting.com/case-study/salesforce-meetmax-integration/">Read case study <span aria-hidden="true">-&gt;</span></a>
+                </div>
+              </article>
+              <article class="proof-slide">
+                <div>
+                  <div class="metric">Zero</div>
+                  <h3>Manual document reviews for a personal injury law firm</h3>
+                  <p>PDF email attachments are processed, summarized, and filed to Salesforce automatically.</p>
+                </div>
+                <div class="proof-meta">
+                  <strong>Attorneys work on cases instead of routine document triage.</strong>
+                  <a class="btn text" href="https://twopirconsulting.com/case-study/automating-email-attachment-summaries-for-a-personal-injury-law-firm/">Read case study <span aria-hidden="true">-&gt;</span></a>
+                </div>
+              </article>
+              <article class="proof-slide">
+                <div>
+                  <div class="metric">4 -> 1</div>
+                  <h3>Sotheby's International Realty consolidated four separate tools</h3>
+                  <p>AML/KYC compliance, client management, contracts, and commission tracking unified inside Salesforce.</p>
+                </div>
+                <div class="proof-meta">
+                  <strong>One platform for compliance, deal flow, contracts, and commissions.</strong>
+                  <a class="btn text" href="#case-studies">Read case study <span aria-hidden="true">-&gt;</span></a>
+                </div>
+              </article>
+              <article class="proof-slide">
+                <div>
+                  <div class="metric">First</div>
+                  <h3>Accurate campaign attribution for Mitratech</h3>
+                  <p>Pardot sync failures resolved and UTM tracking rebuilt from the ground up.</p>
+                </div>
+                <div class="proof-meta">
+                  <strong>Marketing reporting leadership could finally trust.</strong>
+                  <a class="btn text" href="https://twopirconsulting.com/case-study/salesforce-cpq-and-multi-tool-integrations-for-efficient-sales-operations/">Read case study <span aria-hidden="true">-&gt;</span></a>
+                </div>
+              </article>
+            </div>
+            <div class="carousel-controls">
+              <div class="dots" role="tablist" aria-label="Impact slides"></div>
+              <div class="arrow-controls">
+                <button class="icon-btn" type="button" data-prev aria-label="Previous impact result">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <button class="icon-btn" type="button" data-next aria-label="Next impact result">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div style="margin-top: 26px;">
+              <a class="btn secondary" href="https://twopirconsulting.com/twopir-consulting-case-studies/">See all case studies</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="positioning">
+        <div class="container position-grid">
+          <div class="reveal">
+            <p class="eyebrow">What we actually do</p>
+            <h2 class="strike-head">We are in the business of <span class="bad">configuring your CRM</span> <span class="good">fixing the architecture problem underneath it.</span></h2>
+            <div class="body-copy">
+              <p>Most CRM problems are not tool problems. The platform works. What breaks is how it was designed: objects that do not reflect the deal cycle, automation that creates more exceptions than it handles, integrations held together by workarounds nobody documented.</p>
+              <p>These are not support tickets. They are architecture failures. And they do not get fixed by a new admin, another training cycle, or switching platforms.</p>
+              <p>We diagnose the architecture. We design what it should be. We build it to that spec. And we take ownership of what happens after it goes live, because that is where most implementations quietly fall apart.</p>
+            </div>
+          </div>
+          <aside class="principles reveal">
+            <p class="eyebrow">Our principles</p>
+            <div class="principles-list">
+              <div class="principle">Most CRM failures are architecture failures, not technology failures.</div>
+              <div class="principle">Implementation without enablement is waste.</div>
+              <div class="principle">The best system is the one your team actually uses.</div>
+              <div class="principle">RevOps is a business function, not an IT function.</div>
+              <div class="principle">A scattered tech stack is a symptom of strategic confusion, not a tool shortage.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-band" id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">Services</p>
+              <h2>Four capabilities. One connected system.</h2>
+            </div>
+            <p class="lead">Read the overview in seconds, then go deeper into the platform or operating layer that matters most.</p>
+          </div>
+
+          <div class="pillars reveal" aria-label="Service pillars">
+            <article class="pillar">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path></svg>
+              </div>
+              <h3>CRM Architecture</h3>
+              <p>Salesforce and HubSpot environments built around your actual process, not the platform's default assumptions.</p>
+            </article>
+            <article class="pillar">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l6-6 4 4 8-9M21 6v6h-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <h3>GTM Operations</h3>
+              <p>Lead flow, pipeline governance, handoff logic, and forecasting designed inside your CRM.</p>
+            </article>
+            <article class="pillar">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" stroke-linecap="round"></path></svg>
+              </div>
+              <h3>AI &amp; Automation</h3>
+              <p>Workflows that produce outputs your team can act on, connected to live CRM data.</p>
+            </article>
+            <article class="pillar">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7h8M8 17h8M7 7a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm13 13a3 3 0 1 1 0-6 3 3 0 0 1 0 6ZM7 17a3 3 0 1 1-3-3 3 3 0 0 1 3 3ZM20 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" stroke-linecap="round"></path></svg>
+              </div>
+              <h3>Integrations &amp; Data</h3>
+              <p>Your CRM connected to ERP, finance, data warehouse, and every system around it.</p>
+            </article>
+          </div>
+
+          <div class="service-panel reveal">
+            <div class="tab-list" role="tablist" aria-label="Service details">
+              <button class="tab-button" id="tab-salesforce" type="button" role="tab" aria-selected="true" aria-controls="pane-salesforce">Salesforce</button>
+              <button class="tab-button" id="tab-hubspot" type="button" role="tab" aria-selected="false" aria-controls="pane-hubspot">HubSpot</button>
+              <button class="tab-button" id="tab-revops" type="button" role="tab" aria-selected="false" aria-controls="pane-revops">RevOps &amp; GTM</button>
+              <button class="tab-button" id="tab-ai" type="button" role="tab" aria-selected="false" aria-controls="pane-ai">AI &amp; Automation</button>
+              <button class="tab-button" id="tab-integrations" type="button" role="tab" aria-selected="false" aria-controls="pane-integrations">Integrations</button>
+            </div>
+            <div class="tab-content">
+              <article class="tab-pane is-active" id="pane-salesforce" role="tabpanel" aria-labelledby="tab-salesforce" tabindex="0">
+                <div id="salesforce">
+                  <h3>Salesforce built to match how your business operates.</h3>
+                  <div class="body-copy">
+                    <p>Out-of-the-box Salesforce setups rarely survive complex deal cycles, multi-team operations, or real enterprise data requirements. Routing logic that does not match territory structure. Forecast categories nobody uses. Reports that are accurate and useless at the same time.</p>
+                    <p>We design Salesforce from the data model out: custom objects, automation flows, user access, process logic, and integration points all mapped before a single field is created. Then we build to that spec, test in phases, and document what was built so it can be maintained and evolved.</p>
+                    <p>Whether you are starting fresh, inheriting technical debt, or scaling past what your current org can handle, the approach is the same: design first, build to spec.</p>
+                    <a class="btn text" href="https://twopirconsulting.com/salesforce/">Explore Salesforce <span aria-hidden="true">-&gt;</span></a>
+                  </div>
+                </div>
+                <div class="coverage-box">
+                  <h4>Coverage</h4>
+                  <div class="tag-cloud">
+                    <span class="tag">Sales Cloud</span><span class="tag">Service Cloud</span><span class="tag">Field Service Lightning</span><span class="tag">Marketing Cloud</span><span class="tag">Experience Cloud</span><span class="tag">Data Cloud</span><span class="tag">Agentforce</span><span class="tag">Einstein Analytics</span><span class="tag">Salesforce CPQ</span><span class="tag">Industry Clouds</span><span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">Managed Services</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tab-pane" id="pane-hubspot" role="tabpanel" aria-labelledby="tab-hubspot" tabindex="0">
+                <div id="hubspot">
+                  <h3>HubSpot configured for how you actually sell.</h3>
+                  <div class="body-copy">
+                    <p>HubSpot is a capable platform. It also gets oversimplified. Default lifecycle stages that do not match your GTM motion. Workflows with logic gaps nobody noticed at launch. Attribution models that cannot explain where closed-won deals actually came from.</p>
+                    <p>We configure HubSpot with structure: lifecycle stages aligned to your sales motion, deal pipelines that reflect real sales behavior, lead scoring built around your ICP, and attribution you can trust in a board meeting.</p>
+                    <p>If you are growing fast and your HubSpot setup has already fallen behind the business, we rebuild it around where you are going.</p>
+                    <a class="btn text" href="https://twopirconsulting.com/hubspot/">Explore HubSpot <span aria-hidden="true">-&gt;</span></a>
+                  </div>
+                </div>
+                <div class="coverage-box">
+                  <h4>Coverage</h4>
+                  <div class="tag-cloud">
+                    <span class="tag">Marketing Hub</span><span class="tag">Sales Hub</span><span class="tag">Service Hub</span><span class="tag">Content Hub</span><span class="tag">HubSpot AI Breeze</span><span class="tag">CRM migrations</span><span class="tag">Data cleanup</span><span class="tag">Custom integrations</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tab-pane" id="pane-revops" role="tabpanel" aria-labelledby="tab-revops" tabindex="0">
+                <div id="revops">
+                  <h3>Marketing and sales operating from the same playbook by design.</h3>
+                  <div class="body-copy">
+                    <p>When deals slip between marketing and sales, it is almost never a people problem. It is a structural problem, one that lives in your CRM, your handoff logic, and the gaps in how data flows between teams.</p>
+                    <p>We design the operational layer between your strategy and the tools your teams use daily. Qualification criteria, handoff SLAs, pipeline stage definitions, and forecast discipline are built into your systems as enforced logic.</p>
+                    <a class="btn text" href="https://twopirconsulting.com/revenue-operations/">Explore RevOps &amp; GTM <span aria-hidden="true">-&gt;</span></a>
+                  </div>
+                </div>
+                <div class="coverage-box">
+                  <h4>Coverage</h4>
+                  <div class="tag-cloud">
+                    <span class="tag">Revenue Operations</span><span class="tag">Sales Operations</span><span class="tag">Marketing Operations</span><span class="tag">Pipeline governance</span><span class="tag">Territory design</span><span class="tag">Quota design</span><span class="tag">Forecasting</span><span class="tag">Reporting architecture</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tab-pane" id="pane-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0">
+                <div>
+                  <h3>AI that does something useful. Not AI that exists in a slide.</h3>
+                  <div class="body-copy">
+                    <p>Most AI deployments fail quietly. The output is generic. The workflow does not fit. Six weeks after launch, the team has stopped using it.</p>
+                    <p>We build AI workflows from the operations layer up. We assess whether your data can support the use case, design the logic around your actual process, and wire the AI directly into the CRM records your team is already working in.</p>
+                    <p>We have built AI document processing pipelines using AWS Lambda and Textract, deployed Agentforce across sales and service workflows, and built BigQuery data foundations enriched with CoreSignal.</p>
+                    <a class="btn text" href="https://twopirconsulting.com/ai-in-salesforce/">Explore AI in Salesforce <span aria-hidden="true">-&gt;</span></a>
+                  </div>
+                </div>
+                <div class="coverage-box">
+                  <h4>Coverage</h4>
+                  <div class="tag-cloud">
+                    <span class="tag">Agentforce</span><span class="tag">Einstein AI</span><span class="tag">AWS Lambda</span><span class="tag">AWS Textract</span><span class="tag">HubSpot AI Breeze</span><span class="tag">BigQuery</span><span class="tag">Data enrichment</span><span class="tag">AI Readiness Assessment</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tab-pane" id="pane-integrations" role="tabpanel" aria-labelledby="tab-integrations" tabindex="0">
+                <div>
+                  <h3>Every system that needs to talk to your CRM, actually talking to it.</h3>
+                  <div class="body-copy">
+                    <p>Disconnected tools are where deals get lost, data goes stale, and teams build shadow processes to compensate. A deal closed in the CRM that never reached finance. A support ticket with no sales history. A marketing platform operating in its own universe.</p>
+                    <p>We connect your CRM to the rest of your stack using clean API architecture that is documented, testable, and built to last. Not an automation chain that breaks quarterly.</p>
+                    <a class="btn text" href="https://twopirconsulting.com/contact-us/">Talk about your integration <span aria-hidden="true">-&gt;</span></a>
+                  </div>
+                </div>
+                <div class="coverage-box" id="integrations">
+                  <h4>Coverage</h4>
+                  <div class="tag-cloud">
+                    <span class="tag">Salesforce to MYOB Advance</span><span class="tag">Accounting Seed</span><span class="tag">iManage</span><span class="tag">MeetMax</span><span class="tag">HubSpot to Zapier</span><span class="tag">Gravity Forms</span><span class="tag">Outreach</span><span class="tag">Apollo.io</span><span class="tag">BigQuery</span><span class="tag">MuleSoft</span><span class="tag">Workato</span><span class="tag">Celigo</span><span class="tag">REST/SOAP APIs</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="engagement reveal">
+            <p class="eyebrow">How we engage</p>
+            <h2>Three ways to start. One standard of delivery.</h2>
+            <div class="tiers">
+              <article class="tier">
+                <strong>Tier 1</strong>
+                <h3>Start with an Audit</h3>
+                <p>Not sure what is broken or where to begin? We audit your setup and give you a clear picture of what to fix and in what order.</p>
+                <a class="btn text" href="https://go.twopirconsulting.com/salesforce-audit">Get a Free Audit <span aria-hidden="true">-&gt;</span></a>
+              </article>
+              <article class="tier">
+                <strong>Tier 2</strong>
+                <h3>Build with Us</h3>
+                <p>You know what needs to change. We design the architecture, build to spec in structured phases, and stay accountable through launch and beyond.</p>
+                <a class="btn text" href="https://twopirconsulting.com/contact-us/">Start with a Discovery Call <span aria-hidden="true">-&gt;</span></a>
+              </article>
+              <article class="tier">
+                <strong>Tier 3</strong>
+                <h3>Stay with Us</h3>
+                <p>Our retained model gives you access to certified specialists, monthly health checks, and quarterly strategic reviews.</p>
+                <a class="btn text" href="https://twopirconsulting.com/contact-us/">Talk about retained services <span aria-hidden="true">-&gt;</span></a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ecosystem">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">Integration ecosystem</p>
+              <h2>If your CRM needs to talk to it, we have probably connected it before.</h2>
+            </div>
+            <p class="lead">The real complexity is not the CRM. It is making the CRM work with everything around it.</p>
+          </div>
+          <div class="ecosystem reveal">
+            <article class="ecosystem-group"><h3>CRM Platforms</h3><div class="mini-tags"><span>Salesforce</span><span>HubSpot</span></div></article>
+            <article class="ecosystem-group"><h3>Finance &amp; Accounting</h3><div class="mini-tags"><span>MYOB Advance</span><span>Accounting Seed</span><span>QuickBooks</span><span>Authorize.net</span></div></article>
+            <article class="ecosystem-group"><h3>Legal &amp; Compliance</h3><div class="mini-tags"><span>iManage</span><span>Mitratech CaseCloud</span><span>AdvoLogix</span><span>DocuSign</span></div></article>
+            <article class="ecosystem-group"><h3>Documents &amp; Proposals</h3><div class="mini-tags"><span>PandaDoc</span><span>Conga</span><span>Nintex</span><span>Box</span><span>DocuSign</span></div></article>
+            <article class="ecosystem-group"><h3>Marketing &amp; Outreach</h3><div class="mini-tags"><span>Pardot</span><span>Mailchimp</span><span>ActiveCampaign</span><span>Outreach</span><span>Apollo.io</span><span>LinkedIn Sales Navigator</span></div></article>
+            <article class="ecosystem-group"><h3>Events</h3><div class="mini-tags"><span>MeetMax</span></div></article>
+            <article class="ecosystem-group"><h3>Real Estate</h3><div class="mini-tags"><span>Propertybase</span><span>Apto</span><span>Jungo</span></div></article>
+            <article class="ecosystem-group"><h3>Data &amp; Cloud</h3><div class="mini-tags"><span>Google BigQuery</span><span>CoreSignal</span><span>AWS Lambda</span><span>AWS Textract</span><span>AWS S3</span><span>Looker Studio</span><span>QuickSight</span></div></article>
+            <article class="ecosystem-group"><h3>Forms &amp; Middleware</h3><div class="mini-tags"><span>Gravity Forms</span><span>Zapier</span><span>Workato</span><span>Celigo</span><span>MuleSoft</span></div></article>
+            <article class="ecosystem-group"><h3>Field &amp; Service</h3><div class="mini-tags"><span>ServiceMax</span><span>Salesforce Field Service Lightning</span></div></article>
+          </div>
+          <div class="ecosystem-close reveal">
+            <p>Not on the list? Complex integrations are where we do our best work.</p>
+            <a class="btn primary" href="https://twopirconsulting.com/contact-us/">Tell us what you are trying to connect</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-band" id="testimonials">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">Client voice</p>
+            <h2>We win when our clients win.</h2>
+          </div>
+          <div class="carousel reveal" data-carousel="testimonials" aria-label="Client testimonials carousel">
+            <div class="testimonial-stage">
+              <article class="testimonial-slide is-active">
+                <div class="quote-panel"><div class="quote-mark">"</div><blockquote>Their API-driven approach automated our workflows, reduced errors, and enabled real-time data synchronization. With improved visibility and compliance, we now operate faster and with greater confidence.</blockquote></div>
+                <div class="review-meta"><div class="review-person"><div class="avatar">MF</div><strong>Marcel Francis</strong><span>Director, Customer Experience<br>Sotheby's International Realty</span></div><div class="verified"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="verified-badge">Salesforce Verified Review</span></div></div>
+              </article>
+              <article class="testimonial-slide">
+                <div class="quote-panel"><div class="quote-mark">"</div><blockquote>They resolved critical sync issues and gave us accurate campaign attribution for the first time. Their UTM implementation changed how we report to leadership.</blockquote></div>
+                <div class="review-meta"><div class="review-person"><div class="avatar">HH</div><strong>Holly Huynh</strong><span>VP of Marketing<br>Mitratech</span></div><div class="verified"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="verified-badge">Salesforce Verified Review</span></div></div>
+              </article>
+              <article class="testimonial-slide">
+                <div class="quote-panel"><div class="quote-mark">"</div><blockquote>Twopir delivered a fully customized Sales Cloud solution that streamlined our lead, account, and opportunity workflows and integrated Mailchimp and Box inside Salesforce.</blockquote></div>
+                <div class="review-meta"><div class="review-person"><div class="avatar">PG</div><strong>Paula Nicka Gonzales</strong><span>Sales Operations Specialist<br>Kacific</span></div><div class="verified"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="verified-badge">Salesforce Verified Review</span></div></div>
+              </article>
+              <article class="testimonial-slide">
+                <div class="quote-panel"><div class="quote-mark">"</div><blockquote>From Sales Cloud automation and PandaDoc integration for accurate proposals, they significantly reduced manual effort. We now operate on a fully connected system.</blockquote></div>
+                <div class="review-meta"><div class="review-person"><div class="avatar">AH</div><strong>Andrew Hotsko</strong><span>COO<br>CitroTech</span></div><div class="verified"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="verified-badge">Salesforce Verified Review</span></div></div>
+              </article>
+              <article class="testimonial-slide">
+                <div class="quote-panel"><div class="quote-mark">"</div><blockquote>Their proactive approach, attention to detail, and post-launch support have been outstanding. The Service Cloud and Experience Cloud solution aligned perfectly with our needs.</blockquote></div>
+                <div class="review-meta"><div class="review-person"><div class="avatar">AS</div><strong>Andrew Stewart</strong><span>Consultant<br>Zarraffa's</span></div><div class="verified"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="verified-badge">Salesforce Verified Review</span></div></div>
+              </article>
+              <article class="testimonial-slide">
+                <div class="quote-panel"><div class="quote-mark">"</div><blockquote>They designed a clear lead-to-opportunity process ensuring every enquiry is tracked properly. Follow-ups are consistent and our team finally has real-time visibility.</blockquote></div>
+                <div class="review-meta"><div class="review-person"><div class="avatar">JO</div><strong>John Ogilvie</strong><span>Business Development Manager</span></div><div class="verified"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="verified-badge">Salesforce Verified Review</span></div></div>
+              </article>
+            </div>
+            <div class="carousel-controls">
+              <div class="dots" role="tablist" aria-label="Testimonial slides"></div>
+              <div class="arrow-controls">
+                <button class="icon-btn" type="button" data-prev aria-label="Previous testimonial">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <button class="icon-btn" type="button" data-next aria-label="Next testimonial">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="methodology">
+        <div class="container method-wrap">
+          <div class="method-intro reveal">
+            <p class="eyebrow">Methodology</p>
+            <h2>A good implementation does not happen by accident.</h2>
+            <p class="lead">Every engagement is run toward one outcome: a system your team actually uses.</p>
+          </div>
+          <div class="accordion reveal">
+            <article class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="step-1"><span class="step-number">01</span><strong>Discovery &amp; Audit</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <div class="accordion-panel is-open" id="step-1"><div><div class="accordion-content"><p>We look at what exists before recommending anything: current CRM setup, automation logic, integration points, and where the team works around the system rather than through it.</p><span class="output-line">Output: System audit report + gap analysis</span></div></div></div>
+            </article>
+            <article class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="step-2"><span class="step-number">02</span><strong>Blueprint &amp; Architecture</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <div class="accordion-panel" id="step-2"><div><div class="accordion-content"><p>We translate the audit into a technical design: data model, automation flows, integration map, reporting structure, and user access agreed by stakeholders.</p><span class="output-line">Output: Technical blueprint + architecture diagram</span></div></div></div>
+            </article>
+            <article class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="step-3"><span class="step-number">03</span><strong>Phased Build</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <div class="accordion-panel" id="step-3"><div><div class="accordion-content"><p>We build in structured sprints. Each module is configured, tested, and signed off before the next begins. Scope changes go through a defined process.</p><span class="output-line">Output: Tested, configured system by module</span></div></div></div>
+            </article>
+            <article class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="step-4"><span class="step-number">04</span><strong>Launch &amp; Enablement</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <div class="accordion-panel" id="step-4"><div><div class="accordion-content"><p>We run role-based training sessions, deliver process documentation, and monitor adoption in the first 30 days. We do not hand over a system and assume the team will figure it out.</p><span class="output-line">Output: Training, documentation, launch monitoring</span></div></div></div>
+            </article>
+            <article class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="step-5"><span class="step-number">05</span><strong>Ongoing Optimization</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <div class="accordion-panel" id="step-5"><div><div class="accordion-content"><p>Businesses change. Systems need to keep up. Monthly health checks, quarterly business reviews, and direct access to certified specialists keep your CRM aligned with operations.</p><span class="output-line">Output: Governance framework + forward roadmap</span></div></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-band" id="audit">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">Free audit</p>
+            <h2>Not sure where to start? Start with a free audit.</h2>
+            <p class="lead">A structured diagnostic by certified specialists, not a sales call dressed up as a review. Clear findings. Specific recommendations. No fluff.</p>
+          </div>
+          <div class="audit-grid reveal">
+            <article class="audit-option">
+              <h3>Salesforce Audit</h3>
+              <p>We review your org: data model, automation logic, integration health, and technical debt. You will know exactly what to fix and why it matters.</p>
+              <a class="btn text" href="https://go.twopirconsulting.com/salesforce-audit">Get a Salesforce Audit <span aria-hidden="true">-&gt;</span></a>
+            </article>
+            <article class="audit-option">
+              <h3>HubSpot Audit</h3>
+              <p>A diagnostic of your portal: lifecycle stages, workflow logic, data quality, attribution accuracy, and reporting gaps. With a prioritized action plan.</p>
+              <a class="btn text" href="https://go.twopirconsulting.com/hubspot-audit">Get a HubSpot Audit <span aria-hidden="true">-&gt;</span></a>
+            </article>
+            <article class="audit-option">
+              <h3>AI Readiness Audit</h3>
+              <p>Before investing in AI capabilities, find out whether your data and process foundation can support them, and where AI creates real leverage.</p>
+              <a class="btn text" href="https://go.twopirconsulting.com/ai-readiness-audit">Get an AI Readiness Audit <span aria-hidden="true">-&gt;</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section discovery" id="contact">
+        <div class="container">
+          <div class="discovery-panel reveal">
+            <div>
+              <p class="eyebrow">Discovery call</p>
+              <h2>Relatable? We should definitely talk.</h2>
+              <ul class="talk-list">
+                <li>Where your current setup is creating friction, and what a diagnosis looks like.</li>
+                <li>Whether your Salesforce or HubSpot is architected for where you are going.</li>
+                <li>Which AI or automation use cases genuinely apply to your operations.</li>
+                <li>What integrations or data infrastructure changes would have the most immediate impact.</li>
+                <li>What a Twopir engagement looks like: scope, delivery model, and accountability.</li>
+              </ul>
+              <a class="btn primary" href="https://twopirconsulting.com/contact-us/">Book a Discovery Call</a>
+            </div>
+            <aside class="cred-panel" aria-label="Trust credentials">
+              <div class="cred-item"><span class="check">&#10003;</span> Salesforce Certified Partner</div>
+              <div class="cred-item"><span class="check">&#10003;</span> HubSpot Solutions Partner</div>
+              <div class="cred-item"><span class="check">&#10003;</span> Clients across SaaS, FinTech, Legal, Real Estate, Healthcare, and Manufacturing</div>
+              <div class="cred-item"><span class="check">&#10003;</span> India and USA, serving clients across four continents</div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="case-studies">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">Case studies</p>
+              <h2>Real problems. Real architecture. Documented outcomes.</h2>
+            </div>
+            <p class="lead">Narrative proof for buyers doing due diligence: the problem, what Twopir built, and what changed.</p>
+          </div>
+          <div class="case-grid reveal">
+            <article class="case-story">
+              <div class="case-top"><span class="case-label">Legal / AI</span><h3>Automating Document Review for a Personal Injury Law Firm</h3></div>
+              <div class="case-body"><p><strong>Problem:</strong> Attorneys reviewing PDF attachments weekly before they could begin legal work.</p><p><strong>What we built:</strong> An AI pipeline inside Salesforce using AWS Lambda and Textract to extract, analyze, summarize, and file content to the correct case record.</p><p><strong>Outcome:</strong> Routine attachment review is automated so attorneys can focus on case work.</p><a class="btn text" href="https://twopirconsulting.com/case-study/automating-email-attachment-summaries-for-a-personal-injury-law-firm/">Read full case study <span aria-hidden="true">-&gt;</span></a></div>
+            </article>
+            <article class="case-story">
+              <div class="case-top"><span class="case-label">FinTech / Multi-tool</span><h3>Unifying a FinTech Sales Stack Around Salesforce CPQ</h3></div>
+              <div class="case-body"><p><strong>Problem:</strong> Quoting, prospecting, sequencing, and social selling operating in separate systems with no unified pipeline view.</p><p><strong>What we built:</strong> Salesforce CPQ as the operational core, with Outreach, Apollo.io, and LinkedIn Sales Navigator integrated around it.</p><p><strong>Outcome:</strong> Sales leadership gained a single trusted view from first touch to closed deal.</p><a class="btn text" href="https://twopirconsulting.com/case-study/salesforce-cpq-and-multi-tool-integrations-for-efficient-sales-operations/">Read full case study <span aria-hidden="true">-&gt;</span></a></div>
+            </article>
+            <article class="case-story">
+              <div class="case-top"><span class="case-label">Legal / Finance</span><h3>Connecting Finance, Documents, and CRM for a Law Firm</h3></div>
+              <div class="case-body"><p><strong>Problem:</strong> Billing, documents, cases, and client communications operating across separate systems.</p><p><strong>What we built:</strong> Accounting Seed workflows inside Salesforce, a Salesforce-iManage integration, and HubSpot connected across the client lifecycle.</p><p><strong>Outcome:</strong> Billing, documents, CRM records, and client communications now operate as one connected system.</p><a class="btn text" href="https://twopirconsulting.com/case-study/accounting-seed-and-salesforce-integrations/">Read full case study <span aria-hidden="true">-&gt;</span></a></div>
+            </article>
+            <article class="case-story">
+              <div class="case-top"><span class="case-label">Real Estate</span><h3>Unifying Four Systems for Sotheby's International Realty</h3></div>
+              <div class="case-body"><p><strong>Problem:</strong> AML/KYC compliance, client management, contracts, and commissions operating in separate tools.</p><p><strong>What we built:</strong> A unified Salesforce and Propertybase platform with API-driven automation across the full operating flow.</p><p><strong>Outcome:</strong> Faster deal processing, tighter compliance controls, and visibility from first inquiry through commission payout.</p><a class="btn text" href="#impact">Read result <span aria-hidden="true">-&gt;</span></a></div>
+            </article>
+            <article class="case-story">
+              <div class="case-top"><span class="case-label">Events</span><h3>Eliminating Manual Data Work for Global Event Forum</h3></div>
+              <div class="case-body"><p><strong>Problem:</strong> Attendee data managed manually across registration, scheduling, and CRM platforms.</p><p><strong>What we built:</strong> A Salesforce-MeetMax integration synchronizing attendee data in real time.</p><p><strong>Outcome:</strong> Event teams gained real-time attendee visibility inside Salesforce and removed recurring reconciliation work.</p><a class="btn text" href="https://twopirconsulting.com/case-study/salesforce-meetmax-integration/">Read full case study <span aria-hidden="true">-&gt;</span></a></div>
+            </article>
+            <article class="case-story">
+              <div class="case-top"><span class="case-label">Asset Management / Data</span><h3>Building a Scalable Data Foundation for an Asset Management Firm</h3></div>
+              <div class="case-body"><p><strong>Problem:</strong> Investment decisions relying on fragmented, manually maintained data with no scalable infrastructure.</p><p><strong>What we built:</strong> A BigQuery data foundation with automated ingestion pipelines and CoreSignal enrichment.</p><p><strong>Outcome:</strong> A production-grade data layer capable of supporting analysis, AI use cases, and continued expansion.</p><a class="btn text" href="https://twopirconsulting.com/case-study/building-a-scalable-bigquery-data-foundation-and-coresignal-enrichment-for-a-mid-sized-asset-management-company/">Read full case study <span aria-hidden="true">-&gt;</span></a></div>
+            </article>
+          </div>
+          <div style="margin-top: 30px; text-align: center;">
+            <a class="btn secondary" href="https://twopirconsulting.com/twopir-consulting-case-studies/">See all case studies</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact section-band" id="industries">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">Industries</p>
+            <h2>We have built for these industries.</h2>
+            <p class="lead">Complex operational environments are where we do our best work.</p>
+          </div>
+          <div class="industries reveal" aria-label="Industries served">
+            <span class="industry-pill">SaaS &amp; Technology</span>
+            <span class="industry-pill">FinTech</span>
+            <span class="industry-pill">Law Firms</span>
+            <span class="industry-pill">Real Estate</span>
+            <span class="industry-pill">Healthcare</span>
+            <span class="industry-pill">Manufacturing &amp; Industrial</span>
+            <span class="industry-pill">Asset Management</span>
+            <span class="industry-pill">Professional Services</span>
+            <span class="industry-pill">Telecom &amp; Infrastructure</span>
+            <span class="industry-pill">Events &amp; Hospitality</span>
+            <span class="industry-pill">Nonprofits</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact partner-section" id="partners">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">Certified Partners</p>
+            <h2>Our Trusted Partners</h2>
+          </div>
+          <div class="partner-orbit reveal" aria-label="Certified partner logos">
+            <svg class="partner-orbit-lines" viewBox="0 0 1180 610" aria-hidden="true">
+              <path d="M126 506 C240 252 413 126 590 126 C767 126 940 252 1054 506"></path>
+              <path d="M246 498 C320 324 448 232 590 232 C732 232 860 324 934 498"></path>
+              <path d="M374 486 C420 386 497 334 590 334 C683 334 760 386 806 486"></path>
+            </svg>
+
+            <div class="partner-center-logo">
+              <strong>Salesforce</strong>
+              <span>Gold Partner</span>
+            </div>
+
+            <div class="partner-logo-slot wide orbit-1">HubSpot Solutions Partner</div>
+            <div class="partner-logo-slot orbit-2">AWS</div>
+            <div class="partner-logo-slot orbit-3">Google Cloud</div>
+            <div class="partner-logo-slot orbit-4">DocuSign</div>
+            <div class="partner-logo-slot orbit-5">PandaDoc</div>
+            <div class="partner-logo-slot small orbit-6">Conga</div>
+            <div class="partner-logo-slot small orbit-7">Nintex</div>
+            <div class="partner-logo-slot small orbit-8">Workato</div>
+            <div class="partner-logo-slot small orbit-9">ActiveCampaign</div>
+            <div class="partner-logo-slot small orbit-10">iManage</div>
+            <div class="partner-logo-slot small orbit-11">Accounting Seed</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="#top" aria-label="Twopir Consulting home">
+              <span class="brand-mark">T</span>
+              <span class="brand-text">Twopir Consulting <small>Commercial systems</small></span>
+            </a>
+            <div class="footer-tagline">Built for companies that take their commercial operations seriously.</div>
+            <div class="office-list">
+              <span>IN: SP Infocity SEZ, Phursungi, Pune, Maharashtra 412308</span>
+              <span>US: New Haven, Connecticut 06513</span>
+              <a href="mailto:info@twopirconsulting.com">info@twopirconsulting.com</a>
+              <span>India: +91 74208 94628</span>
+              <span>USA: +1 (888) 912-9340</span>
+            </div>
+          </div>
+          <div class="footer-links">
+            <div class="footer-col"><h3>Salesforce</h3><ul><li><a href="https://twopirconsulting.com/salesforce/">Sales Cloud</a></li><li><a href="https://twopirconsulting.com/salesforce/">Service Cloud</a></li><li><a href="https://twopirconsulting.com/salesforce/">Field Service Lightning</a></li><li><a href="https://twopirconsulting.com/ai-in-salesforce/">AI in Salesforce</a></li><li><a href="https://twopirconsulting.com/salesforce/">Managed Services</a></li></ul></div>
+            <div class="footer-col"><h3>HubSpot</h3><ul><li><a href="https://twopirconsulting.com/hubspot/">HubSpot Implementation</a></li><li><a href="https://twopirconsulting.com/hubspot/">Marketing Hub</a></li><li><a href="https://twopirconsulting.com/hubspot/">Sales Hub</a></li><li><a href="https://twopirconsulting.com/hubspot/">Service Hub</a></li><li><a href="https://twopirconsulting.com/hubspot/">AI in HubSpot</a></li></ul></div>
+            <div class="footer-col"><h3>RevOps &amp; GTM</h3><ul><li><a href="https://twopirconsulting.com/revenue-operations/">Revenue Operations</a></li><li><a href="https://twopirconsulting.com/revenue-operations/">Sales Operations</a></li><li><a href="https://twopirconsulting.com/revenue-operations/">Marketing Operations</a></li><li><a href="#audit">Salesforce Audit</a></li><li><a href="#audit">AI Readiness Audit</a></li></ul></div>
+            <div class="footer-col"><h3>Company</h3><ul><li><a href="https://twopirconsulting.com/twopir-consulting-case-studies/">Case Studies</a></li><li><a href="#industries">Industries</a></li><li><a href="#ecosystem">Integrations</a></li><li><a href="https://twopirconsulting.com/contact-us/">Contact Us</a></li><li><a href="https://twopirconsulting.com/contact-us/">Partner Model</a></li></ul></div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Trusted by 500+ companies across 10+ industries and four continents.</span>
+          <span>Certified Salesforce Partner &middot; Certified HubSpot Solutions Partner</span>
+          <span>&copy; 2026 Twopir Consulting Private Limited. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const header = document.querySelector('[data-header]');
+      const menuToggle = document.querySelector('[data-menu-toggle]');
+
+      function setHeaderState() {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+
+      setHeaderState();
+      window.addEventListener('scroll', setHeaderState, { passive: true });
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = document.body.classList.toggle('nav-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      });
+
+      document.querySelectorAll('.nav-links a, .nav-actions a').forEach((link) => {
+        link.addEventListener('click', () => {
+          document.body.classList.remove('nav-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open menu');
+        });
+      });
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      function setupTabs() {
+        const buttons = Array.from(document.querySelectorAll('.tab-button'));
+        const panes = Array.from(document.querySelectorAll('.tab-pane'));
+
+        function activate(index) {
+          buttons.forEach((button, i) => {
+            const selected = i === index;
+            button.setAttribute('aria-selected', String(selected));
+            button.tabIndex = selected ? 0 : -1;
+          });
+          panes.forEach((pane, i) => pane.classList.toggle('is-active', i === index));
+        }
+
+        buttons.forEach((button, index) => {
+          button.addEventListener('click', () => activate(index));
+          button.addEventListener('keydown', (event) => {
+            const current = buttons.indexOf(document.activeElement);
+            let next = current;
+            if (event.key === 'ArrowRight') next = (current + 1) % buttons.length;
+            if (event.key === 'ArrowLeft') next = (current - 1 + buttons.length) % buttons.length;
+            if (event.key === 'Home') next = 0;
+            if (event.key === 'End') next = buttons.length - 1;
+            if (next !== current) {
+              event.preventDefault();
+              buttons[next].focus();
+              activate(next);
+            }
+          });
+        });
+      }
+
+      function setupAccordions() {
+        document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+            const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+            trigger.setAttribute('aria-expanded', String(!isOpen));
+            panel.classList.toggle('is-open', !isOpen);
+          });
+        });
+      }
+
+      function setupCarousel(root) {
+        const slides = Array.from(root.querySelectorAll('.proof-slide, .testimonial-slide'));
+        const dotsWrap = root.querySelector('.dots');
+        const prev = root.querySelector('[data-prev]');
+        const next = root.querySelector('[data-next]');
+        let index = 0;
+        let timer = null;
+
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          dot.addEventListener('click', () => {
+            goTo(i);
+            restart();
+          });
+          dotsWrap.appendChild(dot);
+        });
+
+        const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
+
+        function render() {
+          slides.forEach((slide, i) => {
+            slide.classList.toggle('is-active', i === index);
+            slide.classList.toggle('is-prev', i === (index - 1 + slides.length) % slides.length);
+            slide.classList.toggle('is-next', i === (index + 1) % slides.length);
+          });
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === index);
+            dot.setAttribute('aria-selected', String(i === index));
+          });
+        }
+
+        function goTo(nextIndex) {
+          index = (nextIndex + slides.length) % slides.length;
+          render();
+        }
+
+        function restart() {
+          if (prefersReducedMotion) return;
+          window.clearInterval(timer);
+          timer = window.setInterval(() => goTo(index + 1), root.dataset.carousel === 'impact' ? 5200 : 6500);
+        }
+
+        prev.addEventListener('click', () => {
+          goTo(index - 1);
+          restart();
+        });
+        next.addEventListener('click', () => {
+          goTo(index + 1);
+          restart();
+        });
+        root.addEventListener('mouseenter', () => window.clearInterval(timer));
+        root.addEventListener('mouseleave', restart);
+
+        render();
+        restart();
+      }
+
+      setupTabs();
+      setupAccordions();
+      document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
+    })();
+  </script>
+</body>
+</html>
